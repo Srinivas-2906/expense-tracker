@@ -1,0 +1,59 @@
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPO}/${_SERVICE}:$BUILD_ID
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPO}/${_SERVICE}:latest
+      - .
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPO}/${_SERVICE}
+
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        set -euo pipefail
+        IMAGE="${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPO}/${_SERVICE}:$BUILD_ID"
+        gcloud run deploy "${_SERVICE}" \
+          --image "$$IMAGE" \
+          --region "${_REGION}" \
+          --platform managed \
+          --allow-unauthenticated \
+          --port 8080 \
+          --min-instances 0 \
+          --max-instances 2 \
+          --memory 512Mi \
+          --cpu 1 \
+          --add-cloudsql-instances "${_CLOUDSQL_INSTANCE}" \
+          --set-secrets "DB_PASS=${_SECRET_DB_PASSWORD}:latest" \
+          --set-env-vars "DB_NAME=${_DB_NAME},DB_USER=${_DB_USER},DB_SOCKET=/cloudsql/${_CLOUDSQL_INSTANCE}"
+        gcloud run services add-iam-policy-binding "${_SERVICE}" \
+          --region "${_REGION}" \
+          --member="allUsers" \
+          --role="roles/run.invoker" \
+          --quiet >/dev/null 2>&1 || true
+substitutions:
+  _REGION: asia-south1
+  _ARTIFACT_REPO: kaana
+  _SERVICE: kaana-tracker
+  _CLOUDSQL_INSTANCE: kaana-prod:asia-south1:kaana-tracker-mysql
+  _DB_NAME: expense_tracker
+  _DB_USER: tracker
+  _SECRET_DB_PASSWORD: kaana-tracker-db-password
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPO}/${_SERVICE}:$BUILD_ID
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPO}/${_SERVICE}:latest

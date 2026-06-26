@@ -1,0 +1,6 @@
+.git
+.gitignore
+gcp/
+README.md
+setup-password.php
+*.md
