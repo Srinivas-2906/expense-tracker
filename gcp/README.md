@@ -21,6 +21,16 @@ Creates:
 
 ## Deploy
 
+### Auto-deploy (recommended)
+
+Push to **`main`** on GitHub → GitHub Actions runs → Cloud Build → Cloud Run.
+
+Repo: https://github.com/Srinivas-2906/expense-tracker
+
+Check deploy status: **GitHub → Actions → Deploy** (green ✓ = live).
+
+### Manual deploy
+
 ```bash
 bash gcp/scripts/02-deploy.sh
 ```
