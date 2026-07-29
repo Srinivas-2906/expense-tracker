@@ -5,6 +5,9 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/work-functions.php';
+require_once __DIR__ . '/whiteboard-functions.php';
+require_once __DIR__ . '/plan-functions.php';
 
 function isLoggedIn(): bool
 {

@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Login — Expense Tracker</title>
+    <title>Login — Kaana Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -66,10 +66,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="w-full max-w-md">
         <div class="text-center mb-8">
             <div class="inline-flex items-center justify-center w-14 h-14 bg-primary-600 rounded-2xl mb-4">
-                <i data-lucide="wallet" class="w-7 h-7 text-white"></i>
+                <i data-lucide="compass" class="w-7 h-7 text-white"></i>
             </div>
-            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Expense Tracker</h1>
-            <p class="text-slate-500 dark:text-slate-400 mt-1">Sign in to manage company finances</p>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Kaana Tracker</h1>
+            <p class="text-slate-500 dark:text-slate-400 mt-1">Sign in to your business hub</p>
         </div>
 
         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
@@ -109,10 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </button>
             </form>
         </div>
-
-        <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-6">
-            Login: kaana / Kaana@123
-        </p>
     </div>
 </div>
 

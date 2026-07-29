@@ -28,19 +28,6 @@ try {
     }
     $messages[] = 'Login set to: kaana / Kaana@123';
 
-    $txCount = $pdo->query("SELECT COUNT(*) FROM transactions")->fetchColumn();
-    if ($txCount == 0) {
-        $pdo->exec("
-            INSERT INTO transactions (type, amount, category, description, transaction_date, payment_method, paid_by, created_by) VALUES
-            ('income', 50000.00, 'Client Payment', 'Q1 project milestone payment', '2026-06-01', 'Bank Transfer', 'Company', 1),
-            ('expense', 2500.00, 'Software', 'Figma annual subscription', '2026-06-02', 'Card', 'Kaana', 1),
-            ('expense', 1500.00, 'Marketing', 'LinkedIn ads campaign', '2026-06-03', 'UPI', 'Company', 1),
-            ('expense', 800.00, 'Office', 'Office supplies', '2026-06-04', 'Cash', 'Partner', 1),
-            ('income', 25000.00, 'Client Payment', 'Consulting retainer', '2026-06-05', 'Bank Transfer', 'Company', 1)
-        ");
-        $messages[] = 'Sample transactions added.';
-    }
-
 } catch (PDOException $e) {
     $errors[] = 'Database error: ' . $e->getMessage();
 } catch (Exception $e) {
@@ -52,12 +39,12 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Install — Expense Tracker</title>
+    <title>Install — Kaana Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
     <div class="max-w-lg w-full bg-white rounded-xl shadow-sm border p-8">
-        <h1 class="text-xl font-bold mb-4">Expense Tracker Installer</h1>
+        <h1 class="text-xl font-bold mb-4">Kaana Tracker Installer</h1>
 
         <?php if ($errors): ?>
         <div class="bg-red-50 text-red-700 p-4 rounded-lg mb-4 text-sm">

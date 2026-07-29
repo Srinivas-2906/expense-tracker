@@ -51,9 +51,18 @@ Add DNS at Namecheap / your registrar:
 
 ## First run
 
-1. Visit `https://tracker.kaana.in/install.php`
+1. Visit `https://tracker.kaana.in/install.php` (new installs)
 2. Creates tables + default login (`kaana` / `Kaana@123`)
 3. **Delete `install.php`** after setup
+
+## Upgrade existing install (business tracker)
+
+If the app was already live with sample expense data:
+
+1. Deploy the latest code (push to `main`)
+2. Log in and visit **`/migrate.php`** once
+3. Confirms new tables (clusters, work, whiteboards, discussions) and **clears all transactions**
+4. **Delete `migrate.php`** after running
 
 ## Use kaanatracker.xyz instead
 
