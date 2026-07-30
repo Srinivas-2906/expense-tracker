@@ -1,9 +1,10 @@
 name: Deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+
+# Auto-deploy disabled — tracker lives in kaana-prod monorepo (cloudbuild.tracker.yaml).
+# See MIGRATED.md. Use workflow_dispatch only for PHP rollback.
 
 concurrency:
   group: deploy-main
